@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bowen 的学习与学校选择小问卷</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      text-align: left;
+    }
+    fieldset {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    legend {
+      font-weight: 600;
+      padding: 0 4px;
+    }
+    .question {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .options {
+      margin-left: 0.5em;
+      margin-bottom: 6px;
+    }
+    label {
+      display: block;
+      margin-bottom: 2px;
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 6px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 6px;
+      border: 1px solid #555;
+      background: #f5f5f5;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e6e6e6;
+    }
+    #result {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+      background: #fafafa;
+      white-space: pre-wrap;
+    }
+    .note {
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bowen 的学习与学校选择小问卷</h1>
+  <p>
+    说明：这不是考试，没有对错，只是帮你和爸/妈一起找到更适合你的学校和学习方式。<br />
+    可以根据第一反应选，不用想太久。有些题可以空着。
+  </p>
+
+  <form id="surveyForm">
+    <!-- A. 上课和学习方式 -->
+    <fieldset>
+      <legend>A. 上课和学习方式</legend>
+
+      <div class="question">1. 上课时，你更喜欢哪种感觉？</div>
+      <div class="options">
+        <label><input type="radio" name="q1" value="讲解+做题型" />
+          老师讲清楚步骤 → 练习题 → 知道怎么做题拿分
+        </label>
+        <label><input type="radio" name="q1" value="动手做东西型" />
+          跟着一个主题做很多东西，比如海报、展示、调查、小任务
+        </label>
+        <label><input type="radio" name="q1" value="都可以" />
+          两种都可以，只要老师讲清楚我该做什么
+        </label>
+        <label><input type="radio" name="q1" value="不确定" />
+          我不太确定，需要多体验才知道
+        </label>
+      </div>
+
+      <div class="question">2. 你更希望“成绩是怎么来的”？</div>
+      <div class="options">
+        <label><input type="radio" name="q2" value="很多小分数" />
+          有很多小分数：作业、小测验、课堂任务、展示……慢慢累积
+        </label>
+        <label><input type="radio" name="q2" value="大考试为主" />
+          主要看几次大考试，平时分不太重要
+        </label>
+        <label><input type="radio" name="q2" value="混合" />
+          两种都有，但不能只靠一场考试说了算
+        </label>
+        <label><input type="radio" name="q2" value="无所谓" />
+          无所谓，只要提前告诉我规则就行
+        </label>
+      </div>
+
+      <div class="question">3. 老师布置任务时，你最喜欢哪种方式？</div>
+      <div class="options">
+        <label><input type="radio" name="q3" value="清单型" />
+          把要求写得很清楚：步骤、要交什么、多久交、评分标准
+        </label>
+        <label><input type="radio" name="q3" value="自由型" />
+          给一个大方向，其他让我自己决定怎么做
+        </label>
+        <label><input type="radio" name="q3" value="适中" />
+          大方向+关键要求都有，其他细节可以自己发挥
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- B. 考试和作业压力 -->
+    <fieldset>
+      <legend>B. 考试和作业的压力</legend>
+
+      <div class="question">4. 哪一种情况最容易让你压力爆炸？（选最接近的一项）</div>
+      <div class="options">
+        <label><input type="radio" name="q4" value="一次考试定输赢" />
+          一次大考试几乎决定全部成绩
+        </label>
+        <label><input type="radio" name="q4" value="作业堆成山" />
+          同一时间有一堆作业和任务，全都快到截止日期了
+        </label>
+        <label><input type="radio" name="q4" value="要求不清楚" />
+          老师没讲清楚要求，不知道怎样才算“做对了”
+        </label>
+        <label><input type="radio" name="q4" value="小组很糟糕" />
+          小组里没有可以合作的人，或者气氛一直很糟糕
+        </label>
+        <label><input type="radio" name="q4" value="我都还好" />
+          这些都还勉强可以接受
+        </label>
+      </div>
+
+      <div class="question">5. 你觉得一周大概多少家庭作业比较合适？（总时间）</div>
+      <div class="options">
+        <label><input type="radio" name="q5" value="少" />
+          少一点：一周不到 5 小时（更轻松）
+        </label>
+        <label><input type="radio" name="q5" value="中等" />
+          中等：大约 5～10 小时（有学习，但还能有很多自己的时间）
+        </label>
+        <label><input type="radio" name="q5" value="偏多" />
+          偏多：10～15 小时（会比较忙，但也许还能接受）
+        </label>
+        <label><input type="radio" name="q5" value="很多" />
+          很多：15 小时以上（几乎天天很忙）
+        </label>
+      </div>
+
+      <div class="question">6. 关于“考试决定成绩”，你更接近哪种？</div>
+      <div class="options">
+        <label><input type="radio" name="q6" value="不想一考定输赢" />
+          我不喜欢靠一两次大考决定大部分成绩
+        </label>
+        <label><input type="radio" name="q6" value="考试可以重要但有限" />
+          考试可以重要，但希望平时成绩可以拉一把
+        </label>
+        <label><input type="radio" name="q6" value="考试决定就行" />
+          我可以接受主要靠考试，只要范围清楚、可以好好准备
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- C. 小组合作 -->
+    <fieldset>
+      <legend>C. 小组合作和同学</legend>
+
+      <div class="question">7. 以下几种分组方式里，你最不想遇到的是？</div>
+      <div class="options">
+        <label><input type="radio" name="q7" value="二人组+讨厌的人" />
+          只有两个人的小组，而且对方是我非常讨厌的人
+        </label>
+        <label><input type="radio" name="q7" value="小组里没人可合作" />
+          人数多，但小组里没有一个我觉得能合作的人
+        </label>
+        <label><input type="radio" name="q7" value="乱糟糟没人管" />
+          组里没人管事，吵吵闹闹、谁也不做正事
+        </label>
+        <label><input type="radio" name="q7" value="都还好" />
+          不太确定 / 都差不多
+        </label>
+      </div>
+
+      <div class="question">8. 你在小组里比较想做哪种角色？</div>
+      <div class="options">
+        <label><input type="radio" name="q8" value="计划者" />
+          想一下大家怎么分工、按计划推进任务
+        </label>
+        <label><input type="radio" name="q8" value="执行者" />
+          别人定好计划，我认真把自己的那部分做好
+        </label>
+        <label><input type="radio" name="q8" value="中间角色" />
+          一点计划+一点执行，哪里需要我就做哪里
+        </label>
+        <label><input type="radio" name="q8" value="不确定" />
+          说不清，看具体任务和同学
+        </label>
+      </div>
+
+      <div class="question">9. 如果小组里有你非常讨厌的人，哪种情况你还能接受？（可多选）</div>
+      <div class="options">
+        <label><input type="checkbox" name="q9" value="不是两个人的小组" />
+          只要不是两个人的小组（不是 1 对 1）
+        </label>
+        <label><input type="checkbox" name="q9" value="有一个能合作的人" />
+          小组里至少有一个我可以合作、能一起干活的人
+        </label>
+        <label><input type="checkbox" name="q9" value="是朋友的朋友" />
+          这个人是我朋友的朋友，那我可以忍一下
+        </label>
+        <label><input type="checkbox" name="q9" value="老师分好任务" />
+          老师把任务分得很清楚，几乎不用直接跟他合作
+        </label>
+        <label><input type="checkbox" name="q9" value="完全不行" />
+          只要有他就完全不行（除非你真的是这样，再勾）
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- D. 学校氛围和节奏 -->
+    <fieldset>
+      <legend>D. 学校氛围和节奏</legend>
+
+      <div class="question">10. 你更想去的学校是什么感觉？</div>
+      <div class="options">
+        <label><input type="radio" name="q10" value="结果清晰型" />
+          我努力就能看见结果：作业、考试范围、评分都比较清楚
+        </label>
+        <label><input type="radio" name="q10" value="慢慢积累型" />
+          一步一步来，有很多小任务、小反馈，不会突然一刀切
+        </label>
+        <label><input type="radio" name="q10" value="挑战+照顾型" />
+          有挑战，但老师会教我怎么应对，而不是只给压力
+        </label>
+        <label><input type="radio" name="q10" value="先适应型" />
+          先让我适应环境和语言，再慢慢变难
+        </label>
+      </div>
+
+      <div class="question">11. 在老师对你的期待上，你更希望哪种？</div>
+      <div class="options">
+        <label><input type="radio" name="q11" value="明确但合理" />
+          对我有要求，但不会和全班最强的人一直对比
+        </label>
+        <label><input type="radio" name="q11" value="高压冲刺" />
+          可以接受高压冲刺型，只要目标和回报很清楚
+        </label>
+        <label><input type="radio" name="q11" value="温和支持" />
+          更想要温和+支持型，多一些鼓励、少一些比较
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- E. 兴趣和未来 -->
+    <fieldset>
+      <legend>E. 兴趣和未来大方向（随便选，不是承诺）</legend>
+
+      <div class="question">12. 现在你大概对哪些方向有兴趣？（可多选）</div>
+      <div class="options">
+        <label><input type="checkbox" name="q12" value="数学科学" />
+          数学 / 科学 / 技术 / 工程
+        </label>
+        <label><input type="checkbox" name="q12" value="经济社会" />
+          经济 / 商业 / 社会怎么运转
+        </label>
+        <label><input type="checkbox" name="q12" value="人文艺术" />
+          历史 / 文学 / 艺术 / 语言
+        </label>
+        <label><input type="checkbox" name="q12" value="体育兴趣" />
+          体育 / 冰球 / 其他兴趣优先
+        </label>
+        <label><input type="checkbox" name="q12" value="暂时不知道" />
+          暂时还不知道 / 现在不想想太远
+        </label>
+      </div>
+
+      <div class="question">13. 现在对你来说，最重要的优先级是什么？</div>
+      <div class="options">
+        <label><input type="radio" name="q13" value="竞争力优先" />
+          提升成绩和竞争力最重要，可以稍微辛苦一点
+        </label>
+        <label><input type="radio" name="q13" value="平衡优先" />
+          想要学习还可以，但也要有生活、兴趣和休息
+        </label>
+        <label><input type="radio" name="q13" value="状态优先" />
+          先把心情、适应、生活稳定好，再考虑竞争力
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- F. 开放题 -->
+    <fieldset>
+      <legend>F. 用你自己的话说说（可以空着）</legend>
+
+      <div class="question">14. 如果你只能跟未来的老师说一句“请注意这点”，你最想说什么？</div>
+      <textarea name="qa1" placeholder="比如：不要让我跟某种类型的同学两人一组；或者：希望老师把要求写清楚……"></textarea>
+
+      <div class="question">15. 在学校里，最容易让你“卡住/关机”的情况是什么？</div>
+      <textarea name="qa2" placeholder="想一想：是作业太多？考试？还是人际关系？写几句话就行。"></textarea>
+
+      <div class="question">16. 如果你感到压力很大，你觉得老师/家长可以怎样帮你？什么做法对你是有用的？</div>
+      <textarea name="qa3" placeholder="比如：先听我说完，不要马上讲道理；或者：帮我拆成小任务……"></textarea>
+    </fieldset>
+
+    <button type="submit">查看我的总结</button>
+    <span class="note">（点这个不会“交卷”，只是把你的选择整理成一份总结）</span>
+  </form>
+
+  <div id="result" style="display:none;"></div>
+
+  <script>
+    function getCheckedValues(name) {
+      const nodes = document.querySelectorAll('input[name="' + name + '"]:checked');
+      return Array.from(nodes).map(n => n.value);
+    }
+
+    document.getElementById('surveyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const ans = {};
+      const singleNames = ["q1","q2","q3","q4","q5","q6","q7","q8","q10","q11","q13"];
+      singleNames.forEach(name => {
+        const node = document.querySelector('input[name="' + name + '"]:checked');
+        ans[name] = node ? node.value : null;
+      });
+
+      ans.q9 = getCheckedValues("q9");
+      ans.q12 = getCheckedValues("q12");
+
+      ans.qa1 = (this.qa1.value || "").trim();
+      ans.qa2 = (this.qa2.value || "").trim();
+      ans.qa3 = (this.qa3.value || "").trim();
+
+      // ---- 生成总结（给 Bowen & 家长看的文字）----
+      let summary = "";
+
+      summary += "【学习方式】\n";
+      if (ans.q1) {
+        summary += "- 上课偏好：你更偏向「" + ans.q1 + "」。\n";
+      }
+      if (ans.q2) {
+        if (ans.q2 === "很多小分数")
+          summary += "- 成绩来源：你希望通过很多小分数慢慢累积，而不是只看大考试。\n";
+        else if (ans.q2 === "大考试为主")
+          summary += "- 成绩来源：你可以接受主要靠大考试，只要范围清晰。\n";
+        else if (ans.q2 === "混合")
+          summary += "- 成绩来源：你希望平时成绩和考试都重要，但不能只靠一场考试。\n";
+        else
+          summary += "- 成绩来源：只要规则提前说清楚，你都能接受。\n";
+      }
+      if (ans.q3) {
+        summary += "- 对任务说明的需求：你更喜欢「" + ans.q3 + "」的老师说明方式。\n";
+      }
+
+      summary += "\n【压力与节奏】\n";
+      if (ans.q4) {
+        summary += "- 最容易让你压力大的情况： " + ans.q4 + "。\n";
+      }
+      if (ans.q5) {
+        summary += "- 你能接受的一周作业量： " + ans.q5 + "。\n";
+      }
+      if (ans.q6) {
+        summary += "- 对考试的态度： " + ans.q6 + "。\n";
+      }
+
+      summary += "\n【小组合作】\n";
+      if (ans.q7) {
+        summary += "- 最不想遇到的分组： " + ans.q7 + "。\n";
+      }
+      if (ans.q8) {
+        summary += "- 你倾向的小组角色： " + ans.q8 + "。\n";
+      }
+      if (ans.q9 && ans.q9.length > 0) {
+        summary += "- 当小组里有你讨厌的人时，你还能接受的条件：\n";
+        ans.q9.forEach(v => {
+          summary += "  · " + v + "\n";
+        });
+      }
+
+      summary += "\n【学校氛围】\n";
+      if (ans.q10) {
+        summary += "- 你想去的学校感觉： " + ans.q10 + "。\n";
+      }
+      if (ans.q11) {
+        summary += "- 你喜欢的老师期待方式： " + ans.q11 + "。\n";
+      }
+
+      summary += "\n【兴趣和优先级】\n";
+      if (ans.q12 && ans.q12.length > 0) {
+        summary += "- 你现在感兴趣的大方向：\n";
+        ans.q12.forEach(v => {
+          summary += "  · " + v + "\n";
+        });
+      }
+      if (ans.q13) {
+        summary += "- 你目前的整体优先级： " + ans.q13 + "。\n";
+      }
+
+      summary += "\n【你自己的话】\n";
+      if (ans.qa1) {
+        summary += "- 想对老师说的话：\n  " + ans.qa1 + "\n";
+      }
+      if (ans.qa2) {
+        summary += "- 最容易让你卡住/关机的情况：\n  " + ans.qa2 + "\n";
+      }
+      if (ans.qa3) {
+        summary += "- 当你压力很大时，希望老师/家长怎么帮你：\n  " + ans.qa3 + "\n";
+      }
+
+      summary += "\n—— 以上只是帮你和爸/妈、老师更好了解你，没有任何“对错评价”。\n";
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.display = "block";
+      resultDiv.textContent = summary;
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
